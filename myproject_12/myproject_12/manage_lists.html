@@ -1,0 +1,26 @@
+@login_required
+@admin_required
+def manage_lists(request):
+    main_list, _ = ProductList.objects.get_or_create(list_type='main')
+    top_list, _ = ProductList.objects.get_or_create(list_type='top')
+    products = Product.objects.all()
+
+    if request.method == 'POST':
+        # Оновлюємо головні товари
+        if 'save_main' in request.POST:
+            selected_main = request.POST.getlist('main_products')
+            main_list.products.set(selected_main)
+
+        # Оновлюємо топ товари
+        if 'save_top' in request.POST:
+            selected_top = request.POST.getlist('top_products')
+            top_list.products.set(selected_top)
+
+        return redirect('manage_lists')
+
+    return render(request, 'manage_lists.html', {
+        'main_list': main_list,
+        'top_list': top_list,
+        'products': products
+    })
+

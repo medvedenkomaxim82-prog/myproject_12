@@ -1,0 +1,20 @@
+<h1>Головна сторінка</h1>
+
+{% if user.is_superuser %}
+<a href="{% url 'add_product' %}">Додати новий товар</a>
+<a href="{% url 'manage_lists' %}">Керувати списками</a>
+{% endif %}
+
+<h2>Головні товари</h2>
+<ul>
+{% for product in main_products %}
+    <li>{{ product.name }} - {{ product.price }}</li>
+{% endfor %}
+</ul>
+
+<h2>Топ товари</h2>
+<ul>
+{% for product in top_products %}
+    <li>{{ product.name }} - {{ product.price }}</li>
+{% endfor %}
+</ul>
